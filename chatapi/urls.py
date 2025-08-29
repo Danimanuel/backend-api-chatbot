@@ -16,9 +16,11 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path
+from chat import views   # importa a tua view
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path ('', include ('chat.urls'))
+    path("admin/", admin.site.urls),
+    path("", views.home, name="home"),
+    path("chat/", views.chat, name="chat"),  # <-- adiciona isso
 ]
